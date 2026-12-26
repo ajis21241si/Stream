@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Buka zip
-        run: Expand-Archive RustKam-v1.7.4-source.zip -DestinationPath src
+        run: Expand-Archive (Get-ChildItem RustKam-*-source.zip | Sort-Object Name | Select-Object -Last 1) -DestinationPath src
       - name: Pasang Rust
         run: |
           rustup toolchain install stable --profile minimal
